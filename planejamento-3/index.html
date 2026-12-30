@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Material e EPI: prever antes de faltar</title>
-<script src="../config.js?v=399c9253"></script><script src="../trilha.js?v=05bf90a4"></script><script src="../pins.js?v=9d890bdb"></script><script>TRILHA.exigir(3)</script>
+<script src="../config.js?v=399c9253"></script><script src="../trilha.js?v=685968f1"></script><script src="../pins.js?v=9d890bdb"></script><script>TRILHA.exigir(3)</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../fontes/fontes.css">
@@ -88,8 +88,8 @@ button.q{border:0;text-align:left;width:100%}
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],m=$('#m');
 const CH=TRILHA.chave('trilha-planejamento-3');
-const zero=()=>({v:1,q1:-1,q2:-1,tela:0,abre:-1,linha:0,testou:false,epi:{},ord:[],err:-1,caso:0,tira:0,fimTira:false,leu:false,passou:0,t:null,usadas:[]});let S=zero();
-try{const g=JSON.parse(localStorage.getItem(CH)||'{}');if(g.v===1)Object.assign(S,g)}catch(e){}
+const zero=()=>({v:1,q1:-1,q2:-1,tela:0,abre:-1,linha:0,testou:false,epi:{},ord:[],err:-1,caso:0,tira:0,fimTira:false,leu:false,passou:0,t:null,usadas:[],...TRILHA.livre(3)});let S=zero();
+try{const g=JSON.parse(localStorage.getItem(CH)||'{}');if(g.v===1)Object.assign(S,g,TRILHA.livre(3))}catch(e){}
 const salva=()=>{if(S.passou)TRILHA.concluir(3);try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){}};
 
 /* ---------- Voz do aparelho ---------- */

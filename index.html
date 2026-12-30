@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Trilha Encarregados de Operações</title>
-<script src="config.js?v=399c9253"></script><script src="trilha.js?v=05bf90a4"></script><script src="pins.js?v=9d890bdb"></script>
+<script src="config.js?v=399c9253"></script><script src="trilha.js?v=685968f1"></script><script src="pins.js?v=9d890bdb"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fontes/fontes.css">
@@ -87,7 +87,7 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();if(achado||$('ver
 $('sim').onclick=()=>{if(achado){TRILHA.entrar(achado.m,achado.r);tela(1)}};
 const limpa=()=>{TRILHA.sair();$('mat').value='';zera();tela(1)};
 $('nao').onclick=limpa;$('troca').onclick=limpa;$('nt').hidden=!TRILHA.teste;
-if(TRILHA.saiuSozinho()){$('er').textContent='A trilha fechou porque ficou 30 minutos parada. O que você fez está guardado. É só entrar de novo.';$('er').hidden=false}
+const saiu=TRILHA.saiuSozinho();if(saiu){$('er').textContent='A trilha fechou porque ficou 30 minutos parada. '+(saiu===2?'Seus módulos estão guardados. Para responder a pesquisa, entre de novo.':'O que você fez está guardado. É só entrar de novo.');$('er').hidden=false}
 TRILHA.vigiar({entrada:'index.html'});
 tela();
 /* Abriu o link de um módulo antes da hora: explica e confere se a pessoa concluiu o anterior em outro PC */

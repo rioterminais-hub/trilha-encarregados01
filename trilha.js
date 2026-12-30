@@ -28,9 +28,10 @@ const TRILHA = (() => {
   const MINUTOS = 30, AVISO = 2;
   let ultimo = 0;
   const tocou = () => { ultimo = Date.now(); gravar(aba, 'trilha-uso', ultimo) };
-  function vigiar({ entrada, faixa } = {}) {
+  /* perde: diz se há algo na tela que não fica guardado (respostas da pesquisa ainda não enviadas) */
+  function vigiar({ entrada, faixa, perde = () => false } = {}) {
     const ir = () => { try { speechSynthesis.cancel() } catch (e) {} location.replace(entrada) };
-    const sairJa = sozinho => { gravar(aba, 'trilha-pessoa', null); if (sozinho) gravar(aba, 'trilha-saiu', 1); ir() };
+    const sairJa = sozinho => { gravar(aba, 'trilha-pessoa', null); if (sozinho) gravar(aba, 'trilha-saiu', perde() ? 2 : 1); ir() };
     const css = document.createElement('style');
     css.textContent = '.quemsou{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;padding:4px 16px;background:#E3F0FC;color:#1C2B3A;font-size:.95em;text-align:center}.quemsou button{min-height:44px;padding:0 8px;border:0;background:none;color:#1B5FA8;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}'
       + '.parado{border:0;border-radius:22px;padding:28px;width:min(460px,calc(100vw - 32px));box-shadow:0 20px 60px #0b2a4466;color:#1C2B3A;text-align:center}.parado::backdrop{background:#0b2a4499}.parado h2{margin:0;font-size:1.5em;font-weight:900;line-height:1.2}.parado h2::after{margin-inline:auto}.parado p{margin:12px 0 20px}.parado button{min-height:52px;margin:4px;padding:8px 26px;border:0;border-radius:99px;background:#12694D;color:#fff;font:inherit;font-weight:700;cursor:pointer}.parado button+button{background:#fff;color:#1B5FA8;box-shadow:inset 0 0 0 2px #1B5FA8}';
@@ -41,7 +42,7 @@ const TRILHA = (() => {
       const t = document.createElement('span'); t.append('Você entrou como ', b); f.append(t, s); document.querySelector('header').after(f);
     }
     const j = document.createElement('dialog'); j.className = 'parado'; j.setAttribute('aria-labelledby', 'paradot');
-    j.innerHTML = `<h2 id="paradot">Você ainda está aí?</h2><p>A trilha está parada há um tempo e vai fechar em ${AVISO} minutos. O que você já fez está guardado.</p><button type="button">Continuar</button><button type="button">Sair</button>`;
+    j.innerHTML = `<h2 id="paradot">Você ainda está aí?</h2><p>A trilha está parada há um tempo e vai fechar em ${AVISO} minutos. <span></span></p><button type="button">Continuar</button><button type="button">Sair</button>`;
     document.body.append(j);
     const [fica, sai] = j.querySelectorAll('button');
     fica.onclick = () => { tocou(); j.close() }; sai.onclick = () => sairJa(); j.addEventListener('cancel', tocou);
@@ -51,7 +52,7 @@ const TRILHA = (() => {
       if (!quem()) return;
       if (globalThis.speechSynthesis?.speaking && !speechSynthesis.paused) return uso();
       const min = (Date.now() - ultimo) / 60000;
-      if (min >= MINUTOS) sairJa(true); else if (min >= MINUTOS - AVISO && !j.open) j.showModal();
+      if (min >= MINUTOS) sairJa(true); else if (min >= MINUTOS - AVISO && !j.open) { j.querySelector('span').textContent = perde() ? 'As respostas que você não enviou não ficam guardadas.' : 'O que você já fez está guardado.'; j.showModal() }
     };
     ultimo = ler(aba, 'trilha-uso') || Date.now(); olha();
     /* Antes de contar como uso, confere se o PC não ficou parado ou suspenso */
@@ -77,8 +78,8 @@ const TRILHA = (() => {
       gravar(pc, 'trilha-feitos:' + m, f);
     },
     sair: () => gravar(aba, 'trilha-pessoa', null),
-    /* Diz uma vez, na entrada, por que a pessoa saiu */
-    saiuSozinho: () => { const m = ler(aba, 'trilha-saiu'); gravar(aba, 'trilha-saiu', null); return !!m },
+    /* Diz uma vez, na entrada, se a pessoa saiu por ficar parada (2 = com a pesquisa sem enviar) */
+    saiuSozinho: () => { const m = ler(aba, 'trilha-saiu'); gravar(aba, 'trilha-saiu', null); return m },
     vigiar,
     chave: c => c + ':' + quem(),
     feito: n => !!feitos()[n], aberto,
@@ -101,6 +102,8 @@ const TRILHA = (() => {
       gravar(pc, 'trilha-pesquisa:' + quem(), 1); return true;
     },
     /* Nos módulos: sem matrícula, ou antes da hora, volta para a entrada */
+    /* Módulo já concluído, também em outro PC: aula, animação e teste ficam livres */
+    livre: n => feitos()[n] ? { leu: true, fimTira: true, passou: 1 } : {},
     exigir: n => { if (!quem()) location.replace('../index.html'); else if (n && !aberto(n)) location.replace('../index.html#ordem') }
   };
 })();
