@@ -5,10 +5,10 @@ const PINS = (() => {
     { nome: 'Prioridades do plantão', forma: 'M0-90Q42-66 78-68Q84 34 0 92Q-84 34-78-68Q-42-66 0-90Z', c: ['#2F86DB', '#123F75'],
       /* bússola */
       i: '<circle r="42" fill="none" stroke="M" stroke-width="5"/><path d="M0-34V-28M0 34V28M-34 0H-28M34 0H28" stroke="M" stroke-width="5" stroke-linecap="round"/><path d="M20-22L7 7L-7-7Z" fill="B"/><path d="M-20 22L7 7L-7-7Z" fill="M"/>' },
-    { nome: 'Organizar equipe e tarefas na 12x36', forma: 'M-10-88Q0-94 10-88L72-52Q82-46 82-35V35Q82 46 72 52L10 88Q0 94-10 88L-72 52Q-82 46-82 35V-35Q-82-46-72-52Z', c: ['#23B083', '#0C5640'],
+    { nome: 'Organizar equipe e tarefas na 12x36', forma: 'M-10-88Q0-94 10-88L72-52Q82-46 82-35V35Q82 46 72 52L10 88Q0 94-10 88L-72 52Q-82 46-82 35V-35Q-82-46-72-52Z', c: ['#E58A2B', '#8E3F0C'],
       /* três pessoas */
       i: '<g fill="M"><circle cx="-31" cy="-12" r="11"/><path d="M-52 27Q-52 4-31 4Q-19 4-14 12Q-22 20-22 34H-46Q-52 34-52 27Z"/><circle cx="31" cy="-12" r="11"/><path d="M52 27Q52 4 31 4Q19 4 14 12Q22 20 22 34H46Q52 34 52 27Z"/></g><g fill="B"><circle cy="-23" r="15"/><path d="M-26 36Q-26-2 0-2Q26-2 26 36Q26 42 20 42H-20Q-26 42-26 36Z" stroke="E" stroke-width="5"/></g>' },
-    { nome: 'Material e EPI: prever antes de faltar', forma: 'M-36-88H36Q42-88 46-84L84-46Q88-42 88-36V36Q88 42 84 46L46 84Q42 88 36 88H-36Q-42 88-46 84L-84 46Q-88 42-88 36V-36Q-88-42-84-46L-46-84Q-42-88-36-88Z', c: ['#9CCB34', '#3E6A0C'],
+    { nome: 'Material e EPI: prever antes de faltar', forma: 'M-36-88H36Q42-88 46-84L84-46Q88-42 88-36V36Q88 42 84 46L46 84Q42 88 36 88H-36Q-42 88-46 84L-84 46Q-88 42-88 36V-36Q-88-42-84-46L-46-84Q-42-88-36-88Z', c: ['#23B083', '#0C5640'],
       /* capacete */
       i: '<path d="M-42 18V8A42 42 0 0 1 42 8V18Z" fill="B"/><path d="M-11-36Q0-42 11-36V-2H-11Z" fill="B" stroke="E" stroke-width="5"/><path d="M-27-22V0M27-22V0" stroke="E" stroke-width="5" stroke-linecap="round"/><rect x="-55" y="16" width="110" height="14" rx="7" fill="M"/>' },
     { nome: 'Passagem de plantão e registro', forma: 'M0-90A90 90 0 0 1 0 90A90 90 0 0 1 0-90Z', c: ['#6A5BC4', '#2C2168'],
