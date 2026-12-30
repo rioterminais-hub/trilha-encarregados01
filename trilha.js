@@ -14,6 +14,12 @@ const TRILHA = (() => {
     return r.json();
   };
   const avisar = n => { if (TRILHA_API) pedir({ acao: 'concluir', matricula: quem(), modulo: +n }).catch(() => {}) };
+  /* Testes que ainda não chegaram à planilha ficam guardados e são enviados de novo */
+  const fila = () => ler(pc, 'trilha-fila:' + quem()) || [];
+  const enviar = async t => {
+    const m = quem(), k = 'trilha-fila:' + m;
+    try { const r = await pedir({ acao: 'tentativa', matricula: m, ...t }); if (r.ok || r.motivo === 'erro') gravar(pc, k, (ler(pc, k) || []).filter(x => x.id !== t.id)) } catch (e) {}
+  };
   return {
     teste: !TRILHA_API, pessoa, quem,
     /* Devolve {ok, nome, cargo, feitos} ou {ok:false, motivo} */
@@ -25,14 +31,20 @@ const TRILHA = (() => {
     entrar: (m, d) => {
       gravar(aba, 'trilha-pessoa', { matricula: m, nome: d.nome, cargo: d.cargo });
       const f = feitos(), la = d.feitos || [];
-      Object.keys(f).filter(n => !la.includes(+n)).forEach(avisar); /* o que ficou sem enviar por falta de internet */
+      fila().reduce((p, t) => p.then(() => enviar(t)), Promise.resolve()).then(() => Object.keys(f).filter(n => !la.includes(+n)).forEach(avisar)); /* o que ficou sem enviar por falta de internet */
       la.forEach(n => { f[n] = f[n] || 1 });
       gravar(pc, 'trilha-feitos:' + m, f);
     },
     sair: () => gravar(aba, 'trilha-pessoa', null),
     chave: c => c + ':' + quem(),
     feito: n => !!feitos()[n],
-    concluir: n => { const f = feitos(); if (!f[n]) { f[n] = 1; gravar(pc, 'trilha-feitos:' + quem(), f); avisar(n) } },
+    concluir: n => { const f = feitos(); if (!f[n]) { f[n] = 1; gravar(pc, 'trilha-feitos:' + quem(), f) } },
+    /* Fim de um teste: questões sorteadas e erradas, pelo número. Com 4 acertos, a planilha também registra a conclusão */
+    tentativa: (modulo, questoes, erradas) => {
+      if (!TRILHA_API) return;
+      const t = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), modulo, questoes, erradas };
+      gravar(pc, 'trilha-fila:' + quem(), [...fila(), t]); enviar(t);
+    },
     /* Nos módulos: sem matrícula, volta para a entrada */
     exigir: () => { if (!quem()) location.replace('../index.html') }
   };
