@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Trilha Encarregados de Operações</title>
-<script src="config.js?v=399c9253"></script><script src="trilha.js?v=a03c1f49"></script><script src="pins.js?v=9d890bdb"></script>
+<script src="config.js?v=399c9253"></script><script src="trilha.js?v=8eae7c51"></script><script src="pins.js?v=9d890bdb"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fontes/fontes.css">
@@ -61,11 +61,11 @@ const $=i=>document.getElementById(i),MODS=['Prioridades do plantão', 'Organiza
 /* Em tela estreita, mostra o lado da estrada onde estão o ônibus e um marco */
 const lado=()=>$('est').setAttribute('preserveAspectRatio',innerWidth<700?'xMinYMid slice':'xMidYMid slice');lado();addEventListener('resize',lado);
 let achado=null,vez=0;
-function trilha(){const f=MODS.map((_,i)=>TRILHA.feito(i+1)),p=f.indexOf(false),fim=p<0,enc=/^encarregad/i.test(TRILHA.pessoa().cargo);
- $('pr').textContent=fim&&!enc?'Tudo certo':'Seu próximo passo';
- $('pt').textContent=!fim?MODS[p]:enc?'Conte ao supervisor como usou o curso':'Curso Planejamento concluído';
- $('pd').textContent=!fim?`Curso Planejamento, módulo ${p+1} de 4. Pouco mais de 20 minutos.`:enc?'Você concluiu os quatro módulos de Planejamento. Pode ser numa conversa ou num áudio curto.':'Você concluiu os quatro módulos.';
- $('pb').hidden=fim;$('pb').textContent=p>0?'Ir para o módulo':'Começar o módulo';if(!fim)$('pb').href=`planejamento-${p+1}/index.html`;
+function trilha(){const f=MODS.map((_,i)=>TRILHA.feito(i+1)),p=f.indexOf(false),fim=p<0,pesq=fim&&!TRILHA.respondeu(),enc=/^encarregad/i.test(TRILHA.pessoa().cargo);
+ $('pr').textContent=fim&&!pesq&&!enc?'Tudo certo':'Seu próximo passo';
+ $('pt').textContent=!fim?MODS[p]:pesq?'Conte o que você achou do curso':enc?'Conte ao supervisor como usou o curso':'Curso Planejamento concluído';
+ $('pd').textContent=!fim?`Curso Planejamento, módulo ${p+1} de 4. Pouco mais de 20 minutos.`:pesq?'Você concluiu os quatro módulos! Falta só uma pesquisa de 1 minuto.':enc?'Você concluiu os quatro módulos de Planejamento. Pode ser numa conversa ou num áudio curto.':'Você concluiu os quatro módulos.';
+ $('pb').hidden=fim&&!pesq;$('pb').textContent=pesq?'Responder a pesquisa':p>0?'Ir para o módulo':'Começar o módulo';$('pb').href=pesq?'pesquisa/index.html':`planejamento-${p+1}/index.html`;
  const q=f.filter(Boolean).length;$('np').textContent=q?`${q} de ${MODS.length} conquistados`:'Passe no teste de cada módulo para ganhar o seu.';
  $('mods').innerHTML=MODS.map((n,i)=>`<li class="${f[i]?'ok':''}"><a href="planejamento-${i+1}/index.html">${PINS.svg(i+1,f[i])}<b>${n}</b><span>${f[i]?'Pin conquistado':'Módulo '+(i+1)+', a fazer'}</span></a></li>`).join('')}
 function tela(foco){const d=TRILHA.pessoa(),h=new Date().getHours();if(d)trilha();

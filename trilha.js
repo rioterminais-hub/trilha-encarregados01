@@ -32,6 +32,7 @@ const TRILHA = (() => {
       gravar(aba, 'trilha-pessoa', { matricula: m, nome: d.nome, cargo: d.cargo });
       const f = feitos(), la = d.feitos || [];
       fila().reduce((p, t) => p.then(() => enviar(t)), Promise.resolve()).then(() => Object.keys(f).filter(n => !la.includes(+n)).forEach(avisar)); /* o que ficou sem enviar por falta de internet */
+      if (d.pesquisa) gravar(pc, 'trilha-pesquisa:' + m, 1);
       la.forEach(n => { f[n] = f[n] || 1 });
       gravar(pc, 'trilha-feitos:' + m, f);
     },
@@ -39,11 +40,17 @@ const TRILHA = (() => {
     chave: c => c + ':' + quem(),
     feito: n => !!feitos()[n],
     concluir: n => { const f = feitos(); if (!f[n]) { f[n] = 1; gravar(pc, 'trilha-feitos:' + quem(), f) } },
-    /* Fim de um teste: questões sorteadas e erradas, pelo número. Com 4 acertos, a planilha também registra a conclusão */
+    /* Fim de um teste: questões sorteadas e erradas, pelo número. Com a nota para passar, a planilha também registra a conclusão */
     tentativa: (modulo, questoes, erradas) => {
       if (!TRILHA_API) return;
       const t = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), modulo, questoes, erradas };
       gravar(pc, 'trilha-fila:' + quem(), [...fila(), t]); enviar(t);
+    },
+    /* Pesquisa do fim do curso: respostas pelo número da opção e um comentário. Só vale como enviada se a planilha confirmar */
+    respondeu: () => !!ler(pc, 'trilha-pesquisa:' + quem()),
+    pesquisa: async (respostas, comentario) => {
+      try { if (TRILHA_API && (await pedir({ acao: 'pesquisa', matricula: quem(), respostas, comentario })).gravou !== true) return false } catch (e) { return false }
+      gravar(pc, 'trilha-pesquisa:' + quem(), 1); return true;
     },
     /* Nos módulos: sem matrícula, volta para a entrada */
     exigir: () => { if (!quem()) location.replace('../index.html') }
