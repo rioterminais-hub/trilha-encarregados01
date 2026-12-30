@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Pesquisa do curso Planejamento</title>
-<script src="../config.js?v=399c9253"></script><script src="../trilha.js?v=8eae7c51"></script><script>TRILHA.exigir()</script>
+<script src="../config.js?v=399c9253"></script><script src="../trilha.js?v=05bf90a4"></script><script>TRILHA.exigir()</script>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../fontes/fontes.css">
 <style>
@@ -72,4 +72,4 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();$('er').hidden=tru
  if(await TRILHA.pesquisa(r,$('co').value))return pronto(1);
  $('ok').disabled=false;$('ok').textContent='Enviar';$('er').textContent='Não conseguimos enviar agora. Suas respostas continuam aqui. Veja a internet e tente de novo.';$('er').hidden=false});
 }
-</script></body></html>
+</script><script>TRILHA.vigiar({entrada:'../index.html',faixa:false})</script></body></html>
