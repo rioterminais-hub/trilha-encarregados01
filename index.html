@@ -82,7 +82,7 @@ $('fm').addEventListener('submit',async e=>{e.preventDefault();if(achado||$('ver
  try{r=await TRILHA.conferir(m)}catch(x){r={}}
  if(eu!==vez)return;
  if(!r.ok)return erro(r.motivo==='nao-encontrada'?'Não encontramos essa matrícula. Confira os números e tente de novo.':r.motivo==='espere'?'Muitas tentativas seguidas. Espere dez minutos e tente de novo.':'Não conseguimos conferir agora. Veja a internet e tente de novo.');
- achado={m,r};$('ver').hidden=true;$('nome').textContent=r.nome;$('quem').hidden=false;$('sim').focus()});
+ achado={m,r};$('ver').hidden=true;$('nome').textContent=r.nome+(r.inicial?` ${r.inicial}.`:'');$('quem').hidden=false;$('sim').focus()});
 $('sim').onclick=()=>{if(achado){TRILHA.entrar(achado.m,achado.r);tela(1)}};
 const limpa=()=>{TRILHA.sair();$('mat').value='';zera();tela(1)};
 $('nao').onclick=limpa;$('troca').onclick=limpa;$('nt').hidden=!TRILHA.teste;
