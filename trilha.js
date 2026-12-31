@@ -54,6 +54,8 @@ const TRILHA = (() => {
       const min = (Date.now() - ultimo) / 60000;
       if (min >= MINUTOS) sairJa(true); else if (min >= MINUTOS - AVISO && !j.open) { j.querySelector('span').textContent = perde() ? 'As respostas que você não enviou não ficam guardadas.' : 'O que você já fez está guardado.'; j.showModal() }
     };
+    /* Quem troca de página antes de a planilha responder deixa o teste na fila: envia de novo já na página seguinte. A planilha não repete o mesmo teste */
+    if (TRILHA_API && quem()) fila().reduce((p, t) => p.then(() => enviar(t)), Promise.resolve());
     ultimo = ler(aba, 'trilha-uso') || Date.now(); olha();
     /* Antes de contar como uso, confere se o PC não ficou parado ou suspenso */
     for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll']) addEventListener(e, () => { if (!j.open) olha(); uso() }, { passive: true, capture: true });
